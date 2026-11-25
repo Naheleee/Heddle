@@ -50,7 +50,27 @@
           <span>Back to editor</span>
         </a>
       </nav>
+      <button class="row-arrow row-arrow--down" id="previousRow" type="button" aria-label="Previous row" disabled>
+        <img src="../Assets/Icons/Arrow_down.svg" alt="" aria-hidden="true">
+      </button>
+      <button class="row-arrow row-arrow--up" id="nextRow" type="button" aria-label="Next row">
+        <img src="../Assets/Icons/Arrow_up.svg" alt="" aria-hidden="true">
+      </button>
     </header>
+    <section class="weave-stage" aria-label="Row-by-row weaving tutorial">
+      <div class="project-summary">
+        <canvas id="projectOverviewCanvas" aria-label="Overview of the complete project grid"></canvas>
+        <div class="row-details">
+          <span class="row-count" id="rowCount">Row 1 of 1</span>
+          <span class="project-dimensions" id="projectDimensions"></span>
+        </div>
+      </div>
+      <div class="row-viewport">
+        <div class="warp-guides" id="warpGuides" aria-hidden="true"></div>
+        <canvas id="weaveRowCanvas" aria-label="Current weaving row"></canvas>
+      </div>
+      <div class="row-direction-guides" id="rowDirectionGuides" aria-hidden="true"></div>
+    </section>
   </main>
 </body>
 

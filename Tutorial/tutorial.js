@@ -47,14 +47,28 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Repeat",
       description: "Repeat the process until<br>you have the exact number<br>of warps you need.<br><br>4x, 8x, 16x, 24x …",
       imageAlt: "Repeat the process until you have the exact number of warps you need.",
+      image: "../Assets/Images/Tutorial_5.png",
     },
     {
       title: "Wrap up",
       description: "Trim the excess thread with<br>some scissors and you're<br>ready to start!",
       imageAlt: "The completed warp is trimmed with scissors.",
+      image: "../Assets/Images/Tutorial_6.png",
+    },
+    {
+      title: "Shuttles",
+      description: "Prepare the shuttles with<br>the colors you want to use.",
+      imageAlt: "Prepare the thread colors.",
+      imageFrames: [
+        "../Assets/Images/Tutorial_7.1.png",
+        "../Assets/Images/Tutorial_7.2.png",
+        "../Assets/Images/Tutorial_7.3.png",
+        "../Assets/Images/Tutorial_7.4.png",
+        "../Assets/Images/Tutorial_7.5.png",
+      ],
     },
   ];
-  const circledNumbers = ["①", "②", "③", "④", "⑤", "⑥"];
+  const circledNumbers = ["①", "②", "③", "④", "⑤", "⑥", "⑦"];
   const stepNumber = document.querySelector("#stepNumber");
   const stepTitle = document.querySelector("#section-title");
   const stepDescription = document.querySelector("#stepDescription");
@@ -65,22 +79,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const nextStepArrow = nextStepButton.querySelector("img");
   const nextStepLabel = document.querySelector(".next-step-label");
   const isLastStep = (stepIndex) => stepIndex === tutorialSteps.length - 1;
-  const stepImages = tutorialSteps.map((_, stepIndex) => {
-    const image = new Image();
-    image.src = `../Assets/Images/Tutorial_${stepIndex + 1}.png`;
-    image.addEventListener(
-      "error",
-      () => console.error(`Failed to preload tutorial image for step ${stepIndex + 1}.`), {
-        once: true
-      }
-    );
-    return image;
+  const stepImages = tutorialSteps.map((step, stepIndex) => {
+    const paths = step.imageFrames || [step.image || `../Assets/Images/Tutorial_${stepIndex + 1}.png`];
+    return paths.map((path, frameIndex) => {
+      const image = new Image();
+      image.src = path;
+      image.addEventListener(
+        "error",
+        () => console.error(`Failed to preload tutorial image for step ${stepIndex + 1}, frame ${frameIndex + 1}.`), {
+          once: true
+        }
+      );
+      return image;
+    });
   });
   let currentStep = 0;
   let imageRequest = 0;
+  let imageAnimation = null;
 
   const showStep = (stepIndex) => {
     const step = tutorialSteps[stepIndex];
+    if (imageAnimation !== null) {
+      window.clearInterval(imageAnimation);
+      imageAnimation = null;
+    }
     const wasLastStep = isLastStep(currentStep);
     const shouldFadeArrowIn =
       wasLastStep &&
@@ -120,26 +142,34 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     nextStepLabel.classList.toggle("is-visible", stepIndex === 0);
 
-    const requestedImage = stepImages[stepIndex];
+    const requestedImages = stepImages[stepIndex];
     const requestId = ++imageRequest;
-    const displayImage = () => {
+    const displayFrame = (frameIndex) => {
       if (requestId !== imageRequest) {
         return;
       }
 
-      tutorialImage.src = requestedImage.src;
+      tutorialImage.src = requestedImages[frameIndex].src;
       tutorialImage.alt = step.imageAlt;
     };
 
-    if (requestedImage.complete) {
-      displayImage();
+    const firstFrame = requestedImages[0];
+    if (firstFrame.complete) {
+      displayFrame(0);
     } else {
-      requestedImage.addEventListener("load", displayImage, {
-        once: true
-      });
-      requestedImage.addEventListener("error", displayImage, {
-        once: true
-      });
+      firstFrame.addEventListener("load", () => displayFrame(0), { once: true });
+      firstFrame.addEventListener("error", () => displayFrame(0), { once: true });
+    }
+
+    if (step.imageFrames) {
+      let frameIndex = 0;
+      imageAnimation = window.setInterval(() => {
+        if (requestId !== imageRequest) {
+          return;
+        }
+        frameIndex = (frameIndex + 1) % requestedImages.length;
+        displayFrame(frameIndex);
+      }, 900);
     }
   };
 

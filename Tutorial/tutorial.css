@@ -301,6 +301,18 @@ main {
 
 .next-step-label.is-visible {
   opacity: 1;
+  animation: next-label-wiggle 2.4s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes next-label-wiggle {
+  0%,
+  100% {
+    transform: translate(-3px, -50%);
+  }
+
+  50% {
+    transform: translate(3px, -50%);
+  }
 }
 
 .arrows--left img {
@@ -312,6 +324,17 @@ main {
 }
 
 @keyframes arrow-wiggle-left {
+  0%,
+  100% {
+    transform: translateX(3px);
+  }
+
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes arrow-wiggle-right {
   0%,
   100% {
     transform: translateX(-3px);
@@ -381,6 +404,7 @@ main {
 .arrows--right > img {
   position: absolute;
   right: 6px;
+  animation: arrow-wiggle-right 2.4s cubic-bezier(.65, 0, .35, 1) infinite;
 }
 
 .arrows--right .next-step-label {
@@ -539,6 +563,7 @@ body.page-leaving .page-transition {
   }
 
   .next-step-label {
+    animation: none;
     transition: none;
   }
 
