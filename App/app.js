@@ -204,6 +204,13 @@
     ry: state.ry,
     grid: state.grid
   });
+  const isHistorySnapshot = value => value && typeof value === 'object' && !Array.isArray(value)
+    && Number.isInteger(value.w) && value.w >= 4 && value.w <= 64
+    && Number.isInteger(value.h) && value.h >= 4 && value.h <= 200
+    && Array.isArray(value.cells);
+  const restoreHistoryStack = stack => Array.isArray(stack)
+    ? stack.filter(isHistorySnapshot).slice(-60)
+    : [];
 
   function setStatus(text) {
     $('statusText').textContent = text;
@@ -242,7 +249,9 @@
         zoom: state.zoom,
         zoomMode: 'fit',
         category: state.category,
-        customLibraries: state.customLibraries
+        customLibraries: state.customLibraries,
+        undo: state.undo,
+        redo: state.redo
       }));
     } catch (e) {
       console.error('Could not save pattern to browser storage.', e);
@@ -287,6 +296,8 @@
         }
         if (data.recentVersion !== 1) pattern = { ...pattern, recentColors: usedColors(pattern.cells) };
         apply(pattern);
+        state.undo = restoreHistoryStack(data.undo);
+        state.redo = restoreHistoryStack(data.redo);
         state.patterns = Array.isArray(data.patterns) ? data.patterns : Array.isArray(data.designs) ? data.designs : [];
         state.zoom = data.zoomMode === 'fit' ? clamp(+data.zoom || 100, 50, 400) : 100;
         if (Array.isArray(data.customLibraries)) {
@@ -1819,9 +1830,9 @@
       state.patterns[replaceIndex] = savedPattern;
     }
     setStatus(patternName);
-    persist();
     state.undo = [];
     historyButtons();
+    persist();
   }
 
   document.querySelectorAll('.tool-button').forEach(b => b.onclick = () => selectTool(b.dataset.tool));
