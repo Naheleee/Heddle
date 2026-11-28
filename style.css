@@ -51,6 +51,73 @@ html::-webkit-scrollbar-thumb {
     src: url("../Assets/Fonts/ABCAreal-Bold.ttf") format("truetype");
 }
 
+.toolbar-logo {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 19px);
+  left: 26px;
+  z-index: 2;
+  display: block;
+  width: auto;
+  height: 20px;
+  object-fit: contain;
+}
+
+.section1-nav {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 19px);
+    right: clamp(5rem, 8vw, 8rem);
+    z-index: 3;
+    width: min(42vw, 32rem);
+}
+
+.section1-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.section1-nav a {
+    position: relative;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #171717;
+    font: 500 16px "ABCAreal", sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: scale .3s ease;
+    font-weight: 600;
+}
+
+.section1-nav a::after {
+    position: absolute;
+    right: 12px;
+    bottom: 7px;
+    left: 12px;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .3s ease;
+}
+
+.section1-nav a:hover::after,
+.section1-nav a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.section1-nav a:hover {
+    scale: 1.02;
+    color: #171717;
+    transition: scale .3s ease;
+}
+
 .main {
     width: 100%;
     height: auto;
@@ -64,13 +131,69 @@ html::-webkit-scrollbar-thumb {
     width: 100%;
     height: 100vh;
     height: 100dvh;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
     position: relative;
+    background-image: url("Assets/Images/Weavingexample1.png"), linear-gradient(to bottom, white 0%, white 100%);
+    background-size: min(50vw, 90vh) auto, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
+    background-position: calc(clamp(1rem, 5vw, 4rem) + 1rem) center, center;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3rem;
+    gap: 1rem;
     isolation: isolate;
+}
+
+.section1-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    width: min(42vw, 32rem);
+    margin-left: auto;
+    margin-right: clamp(5rem, 8vw, 8rem);
+}
+
+.section1-content .button-row {
+    justify-content: flex-start;
+}
+
+.section1-content .description {
+    text-align: left;
+    width: clamp(20rem, 30vw, 27rem);
+}
+
+@media (max-width: 790px) {
+    .toolbar-logo {
+        top: calc(env(safe-area-inset-top, 0px) + 16px);
+        left: 19px;
+    }
+
+    .section1-nav {
+        top: calc(env(safe-area-inset-top, 0px) + 16px);
+        right: clamp(1rem, 4vw, 2rem);
+        width: min(64vw, 32rem);
+    }
+
+    .section1-nav__list {
+        gap: clamp(.5rem, 2vw, 1rem);
+    }
+
+    .section1 {
+        background-size: min(24vw, 55vh) auto, 100% 100%;
+        background-position: calc(clamp(.5rem, 4vw, 2rem) + .5rem) center, center;
+    }
+
+    .section1-content {
+        width: min(64vw, 32rem);
+        margin-right: clamp(1rem, 4vw, 2rem);
+    }
+
+    .section1-content .button-row {
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
 }
 
 .cursor-pixel-trail {
@@ -127,12 +250,6 @@ html::-webkit-scrollbar-thumb {
     }
 }
 
-.brand-logo {
-    width: 500px;
-    max-width: 70vw;
-    height: auto;
-}
-
 .button-row {
     display: flex;
     align-items: center;
@@ -150,7 +267,6 @@ html::-webkit-scrollbar-thumb {
     color: grey;
     text-decoration: underline;
     cursor: pointer;
-    background: radial-gradient(ellipse 100% 80%, white, transparent);
     outline: none;
     border: none;
     border-radius: 6px;
@@ -208,12 +324,22 @@ html::-webkit-scrollbar-thumb {
     font-weight: medium;
     line-height: 1.4rem;
     color: grey;
+    cursor: default;
 }
+
+
+
+
+
+
+
+
+
 
 .section3 {
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
     position: relative;
     background-color: rgb(230, 230, 230);
     display: flex;
@@ -224,6 +350,93 @@ html::-webkit-scrollbar-thumb {
     background-size: min(90vw, 140vh) auto;
     background-repeat: no-repeat;
     background-position: center calc(50% + 50px);
+}
+
+.section3-dropdown {
+    display: grid;
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    background: rgb(230, 230, 230);
+    transition: grid-template-rows .45s ease;
+}
+
+.section3-dropdown.is-open {
+    grid-template-rows: 1fr;
+}
+
+.section3-dropdown__inner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 clamp(1rem, 5vw, 2rem);
+}
+
+.section3-dropdown__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    box-sizing: border-box;
+    width: calc(100% - 10rem);
+    margin-left: 6rem;
+    padding: clamp(1rem, 5vw, 5rem) 0;
+    background: rgb(230, 230, 230);
+}
+
+.section3-dropdown__content dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    column-gap: clamp(1rem, 5vw, 2rem);
+    margin: 0;
+    color: black;
+}
+
+.section3-dropdown__content dt {
+    margin-bottom: .35rem;
+    font-weight: 700;
+    font-size: clamp(1rem, 1.5vw, 1rem);
+}
+
+.section3-dropdown__content dd {
+    margin: 0;
+    color: grey;
+    line-height: 1.5;
+    word-spacing: 3px;
+
+}
+
+.section3-toggle {
+    position: absolute;
+    bottom: clamp(3rem, 3vh, 5rem);
+    left: 8rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: 0 .5rem 0 0;
+    border: 0;
+    background: transparent;
+    color: grey;
+    font: inherit;
+    cursor: pointer;
+}
+
+.section3-toggle-icon {
+    width: .75rem;
+    height: .75rem;
+    opacity: .55;
+    transition: transform .2s ease;
+}
+
+.section3-toggle[aria-expanded="true"] .section3-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.section3-toggle:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 3px;
 }
 
 .section2-heading,
@@ -443,8 +656,40 @@ html::-webkit-scrollbar-thumb {
     }
 }
 
+@media (min-width: 1367px) {
+    .toolbar-logo {
+        top: calc(env(safe-area-inset-top, 0px) + 23px);
+        left: 30px;
+    }
+
+    .section1-nav {
+        top: calc(env(safe-area-inset-top, 0px) + 23px);
+        right: clamp(4rem, 5vw, 6rem);
+    }
+
+    .section1-content {
+        margin-right: clamp(4rem, 5vw, 6rem);
+    }
+}
+
+@media (max-width: 520px) {
+    .section1-nav__list {
+        gap: .3rem;
+    }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
     .carousel-card {
+        transition: none;
+    }
+
+    .section1-nav a,
+    .section1-nav a::after {
+        transition: none;
+    }
+
+    .section3-dropdown {
         transition: none;
     }
 }
@@ -472,7 +717,6 @@ html::-webkit-scrollbar-thumb {
     justify-content: center;
     background: white;
 }
-
 
 
 

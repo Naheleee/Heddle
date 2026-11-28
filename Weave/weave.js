@@ -275,6 +275,14 @@ document.addEventListener("DOMContentLoaded", () => {
   closeHelpButton.addEventListener("click", () => helpDialog.close());
 
   document.addEventListener("keydown", (event) => {
+    if (
+      event.code === "Space" &&
+      (event.target === previousRowButton || event.target === nextRowButton)
+    ) {
+      event.preventDefault();
+      return;
+    }
+
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat) {
       return;
     }

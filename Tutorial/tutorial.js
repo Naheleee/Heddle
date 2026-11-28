@@ -1,7 +1,3 @@
-if (sessionStorage.getItem("page-transition") === "in") {
-  document.documentElement.classList.add("is-entering");
-  sessionStorage.removeItem("page-transition");
-}
 window.addEventListener("pageshow", (event) => {
   if (!event.persisted) {
     return;

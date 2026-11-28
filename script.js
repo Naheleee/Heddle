@@ -47,27 +47,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    const webAppButton = document.querySelector(".button2");
+    const webAppLinks = document.querySelectorAll(
+        '.button2, .section1-nav a[href="App/app.html"]'
+    );
     let patternTimer;
 
     generatePattern();
-    const hoverInput = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const startPatternAnimation = () => {
-        generatePattern();
-        patternTimer = setInterval(generatePattern, 200);
-    };
-    const stopPatternAnimation = () => {
-        clearInterval(patternTimer);
-    };
+    patternTimer = setInterval(generatePattern, 200);
 
-    if (hoverInput.matches) {
-        webAppButton.addEventListener("pointerenter", startPatternAnimation);
-        webAppButton.addEventListener("pointerleave", stopPatternAnimation);
-    } else {
-        startPatternAnimation();
-    }
-
-    webAppButton.addEventListener("click", (event) => {
+    webAppLinks.forEach((webAppLink) => webAppLink.addEventListener("click", (event) => {
         if (
             event.button !== 0 ||
             event.metaKey ||
@@ -87,9 +75,9 @@ document.addEventListener("DOMContentLoaded", () => {
         sessionStorage.setItem("page-transition", "in");
         document.body.classList.add("page-leaving");
         window.setTimeout(() => {
-            window.location.assign(webAppButton.href);
+            window.location.assign(webAppLink.href);
         }, 350);
-    });
+    }));
 
     if (document.documentElement.classList.contains("is-entering")) {
         requestAnimationFrame(() => {
@@ -291,12 +279,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const scrollCueImage = document.querySelector(".section-scroll-cue img");
     const loomSection = document.querySelector(".section3");
+    const section3Toggle = document.querySelector(".section3-toggle");
+    const section3ToggleLabel = document.querySelector(".section3-toggle-label");
+    const section3Dropdown = document.querySelector(".section3-dropdown");
     const nextSection = document.querySelector(".section2");
     const section2Heading = document.querySelector(".section2-heading");
     const carouselSection = document.querySelector(".section2");
     const carouselHeading = document.querySelector(".carousel-heading");
     const section4Heading = document.querySelector(".section4-heading");
     const section5Heading = document.querySelector(".section5-heading");
+    section3Toggle.addEventListener("click", () => {
+        const isExpanded = section3Toggle.getAttribute("aria-expanded") !== "true";
+        section3Toggle.setAttribute("aria-expanded", String(isExpanded));
+        section3ToggleLabel.textContent = isExpanded ? "Read more" : "Read more";
+        section3Dropdown.setAttribute("aria-hidden", String(!isExpanded));
+        section3Dropdown.inert = !isExpanded;
+
+        if (isExpanded) {
+            requestAnimationFrame(() => {
+                if (section3Toggle.getAttribute("aria-expanded") === "true") {
+                    section3Dropdown.classList.add("is-open");
+                    if (reducedMotion.matches) {
+                        requestAnimationFrame(scrollToSection3DropdownBottom);
+                    }
+                }
+            });
+        } else {
+            section3Dropdown.classList.remove("is-open");
+        }
+    });
+
     const alignSectionHeadings = () => {
         const carouselHeadingTop =
             carouselHeading.getBoundingClientRect().top - carouselSection.getBoundingClientRect().top;
@@ -358,6 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let targetScrollY = window.scrollY;
     let smoothScrollFrame = 0;
     let isSmoothScrolling = false;
+    let smoothScrollFactor = 0.12;
     let sectionScrollFrame = 0;
 
     const canScrollInsideElement = (target, deltaY) => {
@@ -392,30 +405,18 @@ document.addEventListener("DOMContentLoaded", () => {
             window.scrollTo(0, targetScrollY);
             smoothScrollFrame = 0;
             isSmoothScrolling = false;
+            smoothScrollFactor = 0.12;
             return;
         }
 
-        window.scrollTo(0, currentScrollY + distance * 0.12);
+        window.scrollTo(0, currentScrollY + distance * smoothScrollFactor);
         smoothScrollFrame = requestAnimationFrame(animateSmoothScroll);
     };
 
-    document.querySelector(".section-scroll-cue").addEventListener("click", (event) => {
-        event.preventDefault();
-        targetScrollY = window.scrollY + nextSection.getBoundingClientRect().top;
-
-        if (reducedMotion.matches) {
-            if (smoothScrollFrame) {
-                cancelAnimationFrame(smoothScrollFrame);
-            }
-            smoothScrollFrame = 0;
-            isSmoothScrolling = false;
-            if (sectionScrollFrame) {
-                cancelAnimationFrame(sectionScrollFrame);
-                sectionScrollFrame = 0;
-            }
-            window.scrollTo(0, targetScrollY);
-            return;
-        }
+    const scrollToSection3DropdownBottom = () => {
+        const dropdownBottom = section3Dropdown.getBoundingClientRect().bottom + window.scrollY;
+        const maxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+        targetScrollY = Math.min(maxScrollY, Math.max(0, dropdownBottom - window.innerHeight + 24));
 
         if (smoothScrollFrame) {
             cancelAnimationFrame(smoothScrollFrame);
@@ -424,6 +425,47 @@ document.addEventListener("DOMContentLoaded", () => {
         isSmoothScrolling = false;
         if (sectionScrollFrame) {
             cancelAnimationFrame(sectionScrollFrame);
+        }
+        sectionScrollFrame = 0;
+
+        if (reducedMotion.matches) {
+            smoothScrollFactor = 0.12;
+            window.scrollTo(0, targetScrollY);
+            return;
+        }
+
+        smoothScrollFactor = 0.08;
+        isSmoothScrolling = true;
+        smoothScrollFrame = requestAnimationFrame(animateSmoothScroll);
+    };
+
+    section3Dropdown.addEventListener("transitionend", (event) => {
+        if (
+            event.target === section3Dropdown &&
+            event.propertyName === "grid-template-rows" &&
+            section3Toggle.getAttribute("aria-expanded") === "true"
+        ) {
+            scrollToSection3DropdownBottom();
+        }
+    });
+
+    const scrollToSection = (section) => {
+        smoothScrollFactor = 0.12;
+        targetScrollY = window.scrollY + section.getBoundingClientRect().top;
+
+        if (smoothScrollFrame) {
+            cancelAnimationFrame(smoothScrollFrame);
+        }
+        smoothScrollFrame = 0;
+        isSmoothScrolling = false;
+        if (sectionScrollFrame) {
+            cancelAnimationFrame(sectionScrollFrame);
+            sectionScrollFrame = 0;
+        }
+
+        if (reducedMotion.matches) {
+            window.scrollTo(0, targetScrollY);
+            return;
         }
 
         const startScrollY = window.scrollY;
@@ -447,6 +489,32 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         sectionScrollFrame = requestAnimationFrame(animateToSection);
+    };
+
+    document.querySelector(".section-scroll-cue").addEventListener("click", (event) => {
+        event.preventDefault();
+        scrollToSection(nextSection);
+    });
+
+    document.querySelector(".section1-nav").addEventListener("click", (event) => {
+        const navLink = event.target instanceof Element ?
+            event.target.closest('a[href="#section2"], a[href="#glossary"]') :
+            null;
+
+        if (!navLink) {
+            return;
+        }
+
+        const targetSection = document.getElementById(navLink.hash.slice(1));
+        if (!targetSection) {
+            return;
+        }
+
+        event.preventDefault();
+        if (window.location.hash !== navLink.hash) {
+            window.history.pushState(null, "", navLink.hash);
+        }
+        scrollToSection(targetSection);
     });
 
     window.addEventListener("wheel", (event) => {
@@ -484,6 +552,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         event.preventDefault();
+        smoothScrollFactor = 0.12;
         targetScrollY = nextTarget;
 
         if (!isSmoothScrolling) {

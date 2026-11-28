@@ -17,21 +17,31 @@
 </head>
 
 <body>
+    <img class="toolbar-logo" src="Assets/Logo/Logo_1.png" alt="Heddle">
     <main class="main">
         <section class="section1">
             <canvas class="cursor-pixel-trail" aria-hidden="true"></canvas>
-            <img class="brand-logo" src="Assets/Logo/Logo_1.png" alt="Heddle Loom Designer">
-            <div class="button-row">
-                <a class="button1" type="button" href="https://github.com/" target="_blank">GitHub</a>
-                <a class="button2" type="button" href="App/app.html">
-                    <span class="button-logo" aria-hidden="true"></span>
-                    <span>Web App</span>
-                </a>
-            </div>
-            <div class="description">
-                <p>The perfect companion for rigid heddle looms.<br>Set up your ideal
-                    size, design unique loom patterns<br>and start weaving step by step.
-                </p>
+            <nav class="section1-nav" aria-label="Main navigation">
+                <ul class="section1-nav__list">
+                    <li><a href="App/app.html">Web app</a></li>
+                    <li><a href="#section2">Getting started</a></li>
+                    <li><a href="#glossary">Glossary</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <div class="section1-content">
+                <div class="button-row">
+                    <a class="button2" type="button" href="App/app.html">
+                        <span class="button-logo" aria-hidden="true"></span>
+                        <span>Web App</span>
+                    </a>
+                    <a class="button1" type="button" href="https://github.com/" target="_blank">GitHub</a>
+                </div>
+                <div class="description">
+                    <p>The perfect companion for rigid heddle looms.<br>Set up your ideal
+                        size, design unique loom patterns and start weaving step by step.
+                    </p>
+                </div>
             </div>
             <a class="section-scroll-cue" href="#section2" aria-label="Scroll to the next section">
                 <img src="Assets/Icons/Down.svg" alt="">
@@ -39,8 +49,8 @@
         </section>
         <section class="section2" id="section2" aria-labelledby="section2-title">
             <header class="carousel-heading">
-                <h2 id="section2-title">Learn the App</h2>
-                <p>Swipe to see all the features.</p>
+                <h2 id="section2-title">Quick tour</h2>
+                <p>Watch the videos to get<br>started with Heddle.</p>
             </header>
             <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Weaving guides">
                 <div class="carousel-stage">
@@ -157,15 +167,75 @@
                 </div>
             </div>
         </section>
-        <section class="section3" aria-labelledby="section3-title">
+        <section class="section3" id="glossary" aria-labelledby="section3-title">
             <header class="section2-heading">
-                <h2 id="section3-title">Introduction</h2>
+                <h2 id="section3-title">Glossary</h2>
                 <p>Everything you need to know to start<br>weaving on your rigid-heddle loom.</p>
             </header>
+            <button class="section3-toggle" type="button" aria-expanded="false" aria-controls="section3-dropdown">
+                <span class="section3-toggle-label">Read more</span>
+                <img class="section3-toggle-icon" src="Assets/Icons/Down.svg" alt="" aria-hidden="true">
+            </button>
         </section>
-        <section class="section4" aria-labelledby="section4-title">
+        <section class="section3-dropdown" id="section3-dropdown" aria-labelledby="section3-dropdown-title"
+            aria-hidden="true" inert>
+            <div class="section3-dropdown__inner">
+                <div class="section3-dropdown__content">
+                    <dl>
+                        <div>
+                            <dt>Heddle</dt>
+                            <dd>Heddles control which warp ends are lifted or lowered. Slots and holes alternate along
+                                the width of the heddle, and each warp end is threaded through either a slot or a hole.
+                                The number of slots and holes per inch determines the warp density, or the warp sett, of
+                                the fabric.</dd>
+                        </div>
+                        <div>
+                            <dt>Warp</dt>
+                            <dd>The threads that are tied onto the loom and moved up and down are collectively known as
+                                the warp. The threads are referred to as warp ends. Warp ends can be made up of one
+                                strand or multiple strands working as one. Each warp end is threaded through a
+                                slot in the heddle.</dd>
+                        </div>
+                        <div>
+                            <dt>Weft</dt>
+                            <dd>The yarn that goes over and under each warp end is the weft. While the heddle and loom
+                                control the warp's tension, the weaver controls the weft. One horizontal row of weft is
+                                known as a pick, although a pick can be made up of multiple strands of yarn used
+                                together as one.</dd>
+                        </div>
+                        <div>
+                            <dt>Sett</dt>
+                            <dd>The sett refers to how many warp ends per inch (epi) or weft picks per inch (ppi) are in
+                                your weaving. The heddle controls the warp sett while yarn size and beat strength both
+                                play a part in the weft sett. A balanced sett refers to cloth with the same number of
+                                warp ends as weft picks per inch.</dd>
+                        </div>
+                    </dl>
+                    <dl>
+                        <div>
+                            <dt>Beams</dt>
+                            <dd>They maintain the steady, even tension required for consistent fabric density.</dd>
+                        </div>
+                        <div>
+                            <dt>Comb</dt>
+                            <dd>A lightweight comb with smooth, rigid teeth used to pack weft yarns evenly.</dd>
+                        </div>
+                        <div>
+                            <dt>Shuttle</dt>
+                            <dd>Shuttles hold and move the weft yarn through the shed during weaving.</dd>
+                        </div>
+                        <div>
+                            <dt>Thread width</dt>
+                            <dd>Yarn diameter, which determines how much space it occupies in the cloth.</dd>
+                        </div>
+
+                    </dl>
+                </div>
+            </div>
+        </section>
+        <section class="section4" id="about" aria-labelledby="section4-title">
             <header class="section4-heading">
-                <h2 id="section4-title">Title</h2>
+                <h2 id="section4-title">Introduction</h2>
                 <p>Paragraph for section 4.</p>
             </header>
         </section>
