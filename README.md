@@ -18,7 +18,7 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
 
 ## What you can do
 
-<p style="margin-left: 24px;">
+<p>&emsp;&emsp;
   <img src="Assets/Icons/Grid_White.svg" alt="Grid" width="30" height="30">
   &nbsp;
   <img src="Assets/Icons/Pencil_White.svg" alt="Pencil" width="30" height="30">
