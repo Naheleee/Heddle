@@ -126,7 +126,7 @@ You can also serve the repository root with a local static-server extension such
 
 ## 🍰 Contributing
 
-Contributions and suggestions are welcome.<br>
+Contributions and suggestions are welcome.<br><br>
 Contacts:<br>
 hellonahele@gmail.com<br>
 IG @nahelebelli_________studio
@@ -134,3 +134,7 @@ IG @nahelebelli_________studio
 ## ⚖️ License
 
 Heddle is available under the custom Heddle Attribution License in [LICENSE](./LICENSE). You may use, modify, and redistribute the project, provided you clearly credit **Nahele Belli** as the original author and identify Heddle as the source, with a link to this repository. The license requires visible attribution in an About/Credits section or accompanying documentation. These custom terms are not an OSI-approved standard license.
+
+<br><br>
+<h3 align="center">❤ Thank you for using Heddle ❤</h3>
+
