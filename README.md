@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  A browser-based design editor and learning<br>companion for rigid-heddle weaving.
+  A browser-based, Open-source design editor and<br>learning companion for rigid-heddle weaving.
 </p>
 
 <h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website</a></h3>
@@ -66,13 +66,13 @@ Follow the illustrated, seven-step warp setup, then use the row-by-row weaving t
 
 ## Getting started
 
-### Browser App
+- ### Browser App
 
 You can use the app directly in your browser, without installing anything.<br>
 Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App&#8599;</a>.<br>
 Your patterns are saved in this browser, so they remain available on the same device.
 
-### Run the site locally
+- ### Run the site locally
 
 Because the pattern library loads files from the project, serve the repository over HTTP rather than opening the pages directly as `file://` URLs.
 
@@ -106,26 +106,25 @@ You can also serve the repository root with a local static-server extension such
 ```text
 .
 ├── index.html             # Homepage, quick tour, and weaving glossary
-├── style.css              # Homepage styles
-├── script.js              # Homepage interactions
-├── App/
-│   ├── app.html           # Pattern editor
-│   ├── app.css            # Editor styles
-│   └── app.js             # Grid, palettes, saving, and export behavior
-├── Tutorial/
-│   ├── tutorial.html      # Illustrated warp setup
+├── style.css              
+├── script.js              
+├── App/                   # Pattern editor Web app 
+│   ├── app.html           
+│   ├── app.css            
+├── Tutorial/              # Illustrated loom setup
+│   ├── tutorial.html      
 │   ├── tutorial.css
 │   └── tutorial.js
-├── Weave/
-│   ├── weave.html         # Row-by-row weaving guide
+├── Weave/                 # Row-by-row weaving tutorial
+│   ├── weave.html         
 │   ├── weave.css
 │   └── weave.js
-└── Assets/
-    ├── Fonts/             # ABC Areal font files
-    ├── Icons/             # Interface icons
-    ├── Images/            # Loom, tutorial, and weaving images
-    ├── Logo/              # Logo and browser icons
-    └── Patterns/          # Example pattern data and previews
+└── Assets/                # Web app assets
+    ├── Fonts/             #
+    ├── Icons/             #
+    ├── Images/            #
+    ├── Logo/              #
+    └── Patterns/          #
 ```
 
 ## Contributing
@@ -134,4 +133,4 @@ Contributions and suggestions are welcome
 
 ## License
 
-No license is specified in this repository. Unless a license is added, the project should not be assumed to be available for reuse, redistribution, or modification under an open-source license.
+Heddle is available under the custom Heddle Attribution License in [LICENSE](./LICENSE). You may use, modify, and redistribute the project, provided you clearly credit **Nahele Belli** as the original author and identify Heddle as the source, with a link to this repository. The license requires visible attribution in an About/Credits section or accompanying documentation. These custom terms are not an OSI-approved standard license.
