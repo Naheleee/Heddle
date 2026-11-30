@@ -347,7 +347,7 @@ html::-webkit-scrollbar-thumb {
     align-items: center;
     justify-content: center;
     background-image: url('Assets/Images/Loom_parts_1.png');
-    background-size: min(90vw, 140vh) auto;
+    background-size: min(85vw, 132vh) auto;
     background-repeat: no-repeat;
     background-position: center calc(50% + 50px);
 }
@@ -487,7 +487,7 @@ html::-webkit-scrollbar-thumb {
     position: absolute;
     inset: 0;
     background-image: url('Assets/Images/Loom_parts_2.png');
-    background-size: min(90vw, 140vh) auto;
+    background-size: min(85vw, 132vh) auto;
     background-repeat: no-repeat;
     background-position: center calc(50% + 50px + var(--loom-overlay-offset, 40px));
     opacity: var(--loom-overlay-opacity, 0);
@@ -701,9 +701,31 @@ html::-webkit-scrollbar-thumb {
     box-sizing: border-box;
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     background: linear-gradient(to bottom, rgb(230, 230, 230) 0%, white 100%);
+}
+
+.section4-content {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2.5vh, 2rem);
+    width: calc(100% - 10rem);
+    margin-left: 6rem;
+}
+
+.section4-video {
+    width: min(100%, 960px);
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background: lightgrey;
+}
+
+.section4-heading {
+    width: 100%;
+    margin-left: 0;
 }
 
 .section5 {
