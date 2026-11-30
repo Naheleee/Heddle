@@ -30,17 +30,17 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
   <img src="Assets/Icons/Selection_White.svg" alt="Select" width="30" height="30">
 </p>
 
-- **Design on a loom grid:**
+- **Design on a loom grid:**<br>
 Set the warp and weft dimensions, then draw, erase, fill, or select and transform cells.
-- **Explore color and motifs:**
+- **Explore color and motifs:**<br>
 Use color palettes, create custom palettes, and apply horizontal, vertical, or four-way symmetry and repeat tiles.
-- **Start from an example:**
+- **Start from an example:**<br>
 Browse the built-in pattern library, organized into weaving design categories.
-- **Save and revisit projects:**
+- **Save and revisit projects:**<br>
 Save named patterns and keep editing state in the browser.
-- **Export and share:**
+- **Export and share:**<br>
 Export a pattern as `PNG`, `PDF`, or `JavaScript`. Compatible `.js` and `.mjs` pattern files can be also reopened in the editor.
-- **Learn the process:**
+- **Learn the process:**<br>
 Follow the illustrated, seven-step warp setup, then use the row-by-row weaving tutorial of your custom pattern. The homepage contains even a visual glossary with the must-know things for weaving.
 
 ## Getting started
