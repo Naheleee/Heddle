@@ -19,23 +19,29 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
 ## What you can do
 
 <p>
-  <img src="Assets/Icons/Grid.svg" alt="Grid" width="36" height="36" style="filter: invert(1)">
+  <img src="Assets/Icons/Grid_White.svg" alt="Grid" width="30" height="30">
   &nbsp;
-  <img src="Assets/Icons/Pencil.svg" alt="Pencil" width="36" height="36" style="filter: invert(1)">
+  <img src="Assets/Icons/Pencil_White.svg" alt="Pencil" width="30" height="30">
   &nbsp;
-  <img src="Assets/Icons/Erase.svg" alt="Erase" width="36" height="36" style="filter: invert(1)">
+  <img src="Assets/Icons/Erase_White.svg" alt="Erase" width="30" height="30">
   &nbsp;
-  <img src="Assets/Icons/Fill.svg" alt="Fill" width="36" height="36" style="filter: invert(1)">
+  <img src="Assets/Icons/Fill_White.svg" alt="Fill" width="30" height="30">
   &nbsp;
-  <img src="Assets/Icons/Selection.svg" alt="Select" width="36" height="36" style="filter: invert(1)">
+  <img src="Assets/Icons/Selection_White.svg" alt="Select" width="30" height="30">
 </p>
 
-- **Design on a loom grid:** Set the warp and weft dimensions, then draw, erase, fill, or select and transform cells.
-- **Explore color and motifs:** Use color palettes, create custom palettes, and apply horizontal, vertical, or four-way symmetry and repeat tiles.
-- **Start from an example:** Browse the built-in pattern library, organized into weaving design categories.
-- **Save and revisit work:** Save named patterns and keep editing state in the browser.
-- **Export or share:** Export a pattern as `PNG`, `PDF`, or `JavaScript`. Compatible `.js` and `.mjs` pattern files can be also reopened in the editor.
-- **Learn the process:** Follow the illustrated, seven-step warp setup, then use the row-by-row weaving tutorial of your custom pattern. The homepage contains even a visual glossary with the must-know things for weaving.
+- **Design on a loom grid:**
+Set the warp and weft dimensions, then draw, erase, fill, or select and transform cells.
+- **Explore color and motifs:**
+Use color palettes, create custom palettes, and apply horizontal, vertical, or four-way symmetry and repeat tiles.
+- **Start from an example:**
+Browse the built-in pattern library, organized into weaving design categories.
+- **Save and revisit projects:**
+Save named patterns and keep editing state in the browser.
+- **Export and share:**
+Export a pattern as `PNG`, `PDF`, or `JavaScript`. Compatible `.js` and `.mjs` pattern files can be also reopened in the editor.
+- **Learn the process:**
+Follow the illustrated, seven-step warp setup, then use the row-by-row weaving tutorial of your custom pattern. The homepage contains even a visual glossary with the must-know things for weaving.
 
 ## Getting started
 
@@ -123,14 +129,7 @@ Browser storage is local to the browser and device where you use the app; it is 
 
 ## Contributing
 
-Contributions are welcome. For a change, please:
-
-1. Create a branch for your work.
-2. Keep changes focused on the relevant page or feature.
-3. Test the affected flow in a browser using a local HTTP server.
-4. Open a pull request describing the change and how you tested it.
-
-When adding an example pattern, include its pattern data and preview in the appropriate category under `Assets/Patterns/`.
+Contributions and suggestions are welcome
 
 ## License
 
