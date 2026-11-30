@@ -120,11 +120,11 @@ You can also serve the repository root with a local static-server extension such
 │   ├── weave.css
 │   └── weave.js
 └── Assets/                # Web app assets
-    ├── Fonts/             #
-    ├── Icons/             #
-    ├── Images/            #
-    ├── Logo/              #
-    └── Patterns/          #
+    ├── Fonts/             
+    ├── Icons/             
+    ├── Images/            
+    ├── Logo/              
+    └── Patterns/          
 ```
 
 ## 🍰 Contributing
