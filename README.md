@@ -11,8 +11,7 @@
 ## 📄 About
 
 Heddle helps weavers move from learning the basics to planning and following a woven design.<br>
-Use the visual editor to build a pattern on a grid, save it in your browser and follow the tutorial row by row with the loom.<br>
-The website also includes a guided loom setup, weaving step-by-step tutorial and a glossary of weaving terms.
+Use the visual editor to build a pattern on a grid, save it in your browser and follow the tutorial row by row with the loom. The website also includes a guided loom setup, weaving step-by-step tutorial and a glossary of weaving terms.
 
 ## 💻 What you can do
 
