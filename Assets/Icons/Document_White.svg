@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 800 800">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path fill="#ffffff" class="st0" d="M200,33.3c-55.2,0-100,44.8-100,100v533.3c0,55.2,44.8,100,100,100h400c55.2,0,100-44.8,100-100v-372.4c0-26.5-10.5-52-29.3-70.7L509.8,62.6c-18.8-18.8-44.2-29.3-70.7-29.3h-239.1ZM166.7,133.3c0-18.4,14.9-33.3,33.3-33.3h200v166.7c0,36.8,29.8,66.7,66.7,66.7h166.7v333.3c0,18.4-14.9,33.3-33.3,33.3H200c-18.4,0-33.3-14.9-33.3-33.3V133.3ZM619.5,266.7l-152.9-152.9v152.9h152.9Z"/>
+</svg>

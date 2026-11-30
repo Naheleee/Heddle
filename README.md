@@ -18,6 +18,9 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
 
 ## What you can do
 
+- **Design on a loom grid:**<br>
+Set the warp and weft dimensions, then draw, erase, fill, or select and transform cells.
+
 <p>&emsp;&emsp;
   <img src="Assets/Icons/Grid_White.svg" alt="Grid" width="30" height="30">
   &nbsp;
@@ -30,16 +33,34 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
   <img src="Assets/Icons/Selection_White.svg" alt="Select" width="30" height="30">
 </p>
 
-- **Design on a loom grid:**<br>
-Set the warp and weft dimensions, then draw, erase, fill, or select and transform cells.
 - **Explore color and motifs:**<br>
-Use color palettes, create custom palettes, and apply horizontal, vertical, or four-way symmetry and repeat tiles.
+Use color palettes, create custom palettes and apply horizontal, vertical, or four-way symmetry to repeat tiles.
 - **Start from an example:**<br>
 Browse the built-in pattern library, organized into weaving design categories.
 - **Save and revisit projects:**<br>
 Save named patterns and keep editing state in the browser.
+
+<p>&emsp;&emsp;
+  <img src="Assets/Icons/Save_White.svg" alt="Save" width="30" height="30">
+  &nbsp;
+  <img src="Assets/Icons/Folder_White.svg" alt="My patterns" width="30" height="30">
+  &nbsp;
+</p>
+
 - **Export and share:**<br>
 Export a pattern as `PNG`, `PDF`, or `JavaScript`.<br>Compatible `.js` and `.mjs` pattern files can be also reopened in the editor.
+
+<p>&emsp;&emsp;
+  <img src="Assets/Icons/Download_White.svg" alt="Export" width="30" height="30">
+  &nbsp;
+  <img src="Assets/Icons/Image_file_White.svg" alt="PNG" width="30" height="30">
+  &nbsp;
+  <img src="Assets/Icons/Document_White.svg" alt="PDF" width="30" height="30">
+  &nbsp;
+  <img src="Assets/Icons/Code_file_White.svg" alt="JavaScript" width="30" height="30">
+  &nbsp;
+</p>
+
 - **Learn the process:**<br>
 Follow the illustrated, seven-step warp setup, then use the row-by-row weaving tutorial of your custom pattern. The homepage contains even a visual glossary with the must-know things for weaving.
 
@@ -48,7 +69,7 @@ Follow the illustrated, seven-step warp setup, then use the row-by-row weaving t
 ### Browser App
 
 You can use the app directly in your browser, without installing anything.<br>
-Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App</a>.
+Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App</a>.<br>
 Your patterns are saved in this browser, so they remain available on the same device.
 
 ### Run the site locally
