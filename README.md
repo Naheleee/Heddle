@@ -16,7 +16,7 @@ Use the visual editor to build a custom pattern on a grid, save it in your brows
 ## 💻 What you can do
 
 - **Design on a loom grid:**<br>
-Set the warp and weft dimensions, then draw, erase, fill, or select and transform cells.
+Set the warp and weft `dimensions`, then `draw`, `erase`, `fill`, or `select` and `transform` cells.
 
 <p>&emsp;&emsp;
   <img src="Assets/Icons/Grid_White.svg" alt="Grid" width="30" height="30">
@@ -31,7 +31,7 @@ Set the warp and weft dimensions, then draw, erase, fill, or select and transfor
 </p>
 
 - **Explore color and motifs:**<br>
-Use color palettes, create custom palettes and apply horizontal, vertical, or four-way symmetry to repeat tiles.
+Use `color palettes`, create `custom palettes` and apply `horizontal`, `vertical`, or `four-way` symmetry to repeat tiles.
 - **Start from an example:**<br>
 Browse the built-in pattern library, organized into weaving design categories.
 - **Save and revisit projects:**<br>
@@ -59,7 +59,7 @@ Export a pattern as `PNG`, `PDF`, or `JavaScript`.<br>Compatible `.js` and `.mjs
 </p>
 
 - **Learn the process:**<br>
-Follow the illustrated, seven-step warp setup, then use the row-by-row weaving tutorial of your custom pattern. The homepage contains even a visual glossary with the must-know things for weaving.
+Follow the illustrated, seven-step loom setup, then use the row-by-row weaving tutorial for your custom pattern. The homepage contains a visual glossary with the must-know things for weaving.
 
 ## 🛠️ Getting started
 
