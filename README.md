@@ -126,9 +126,9 @@ You can also serve the repository root with a local static-server extension such
 
 ## 🍰 Contributing
 
-Contributions and suggestions are welcome.
+Contributions and suggestions are welcome.<br>
 Contacts:<br>
-hellonahele@gmail.com
+hellonahele@gmail.com<br>
 IG @nahelebelli_________studio
 
 ## ⚖️ License
