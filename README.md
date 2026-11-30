@@ -18,6 +18,18 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
 
 ## What you can do
 
+<p>
+  <img src="Assets/Icons/Grid.svg" alt="Grid" width="36" height="36" style="filter: invert(1)">
+  &nbsp;
+  <img src="Assets/Icons/Pencil.svg" alt="Pencil" width="36" height="36" style="filter: invert(1)">
+  &nbsp;
+  <img src="Assets/Icons/Erase.svg" alt="Erase" width="36" height="36" style="filter: invert(1)">
+  &nbsp;
+  <img src="Assets/Icons/Fill.svg" alt="Fill" width="36" height="36" style="filter: invert(1)">
+  &nbsp;
+  <img src="Assets/Icons/Selection.svg" alt="Select" width="36" height="36" style="filter: invert(1)">
+</p>
+
 - **Design on a loom grid:** Set the warp and weft dimensions, then draw, erase, fill, or select and transform cells.
 - **Explore color and motifs:** Use color palettes, create custom palettes, and apply horizontal, vertical, or four-way symmetry and repeat tiles.
 - **Start from an example:** Browse the built-in pattern library, organized into weaving design categories.
