@@ -19,15 +19,15 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
 ## What you can do
 
 <p>
-  <img src="Assets/Icons/Grid_White.svg" alt="Grid" width="20" height="20">
+  <img src="Assets/Icons/Grid_White.svg" alt="Grid" width="30" height="30">
   &nbsp;
-  <img src="Assets/Icons/Pencil_White.svg" alt="Pencil" width="20" height="20">
+  <img src="Assets/Icons/Pencil_White.svg" alt="Pencil" width="30" height="30">
   &nbsp;
   <img src="Assets/Icons/Erase_White.svg" alt="Erase" width="30" height="30">
   &nbsp;
-  <img src="Assets/Icons/Fill_White.svg" alt="Fill" width="20" height="20">
+  <img src="Assets/Icons/Fill_White.svg" alt="Fill" width="30" height="30">
   &nbsp;
-  <img src="Assets/Icons/Selection_White.svg" alt="Select" width="20" height="20">
+  <img src="Assets/Icons/Selection_White.svg" alt="Select" width="30" height="30">
 </p>
 
 - **Design on a loom grid:**
