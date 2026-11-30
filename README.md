@@ -59,7 +59,7 @@ Export a pattern as `PNG`, `PDF`, or `JavaScript`.<br>Compatible `.js` and `.mjs
 </p>
 
 - **Learn the process:**<br>
-Follow the illustrated, seven-step loom setup, then use the row-by-row weaving tutorial for your custom pattern. The homepage contains a visual glossary with the must-know things for weaving.
+Follow the illustrated, seven-step `loom setup`, then use the `row-by-row weaving tutorial` for your custom pattern. The homepage contains a `visual glossary` with the must-know things for weaving.
 
 ## 🛠️ Getting started
 
