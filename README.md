@@ -10,11 +10,9 @@
 
 ## 📄 About
 
-Heddle helps weavers move from learning the basics to planning and following a woven design. 
-Use the visual editor to build a pattern on a grid, save it in your browser and follow the tutorial row by row with the loom. 
-The website also includes a guided warp setup and a glossary of weaving terms.
-
-The project is built with plain HTML, CSS, and JavaScript. It runs in a modern browser and does not require a build step, framework, or package installation.
+Heddle helps weavers move from learning the basics to planning and following a woven design.<br>
+Use the visual editor to build a pattern on a grid, save it in your browser and follow the tutorial row by row with the loom.<br>
+The website also includes a guided loom setup, weaving step-by-step tutorial and a glossary of weaving terms.
 
 ## 💻 What you can do
 
@@ -129,7 +127,10 @@ You can also serve the repository root with a local static-server extension such
 
 ## 🍰 Contributing
 
-Contributions and suggestions are welcome
+Contributions and suggestions are welcome.
+Contacts:<br>
+hellonahele@gmail.com
+IG @nahelebelli_________studio
 
 ## ⚖️ License
 
