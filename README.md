@@ -6,7 +6,7 @@
   A browser-based design editor and learning companion for rigid-heddle weaving.
 </p>
 
-<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website</a></h3>
+<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website↗</a></h3>
 
 ## About
 
@@ -69,7 +69,7 @@ Follow the illustrated, seven-step warp setup, then use the row-by-row weaving t
 ### Browser App
 
 You can use the app directly in your browser, without installing anything.<br>
-Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App</a>.<br>
+Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App↗</a>.<br>
 Your patterns are saved in this browser, so they remain available on the same device.
 
 ### Run the site locally
