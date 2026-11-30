@@ -6,7 +6,7 @@
   A browser-based design editor and learning companion for rigid-heddle weaving.
 </p>
 
-<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Web app</a></h3>
+<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website</a></h3>
 
 ## About
 
