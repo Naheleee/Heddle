@@ -39,7 +39,7 @@ Browse the built-in pattern library, organized into weaving design categories.
 - **Save and revisit projects:**<br>
 Save named patterns and keep editing state in the browser.
 - **Export and share:**<br>
-Export a pattern as `PNG`, `PDF`, or `JavaScript`. Compatible `.js` and `.mjs` pattern files can be also reopened in the editor.
+Export a pattern as `PNG`, `PDF`, or `JavaScript`.<br>Compatible `.js` and `.mjs` pattern files can be also reopened in the editor.
 - **Learn the process:**<br>
 Follow the illustrated, seven-step warp setup, then use the row-by-row weaving tutorial of your custom pattern. The homepage contains even a visual glossary with the must-know things for weaving.
 
