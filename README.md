@@ -1,14 +1,18 @@
 <p align="center">
-  <img src="Assets/Logo/Logo_1.png" alt="Heddle logo" width="360" style="filter: invert(1)">
+  <img src="Assets/Logo/Logo_3.png" alt="Heddle logo" width="400">
 </p>
 
 <p align="center">
-  A browser-based design studio and learning companion for rigid-heddle weaving.
+  A browser-based design editore and learning companion for rigid-heddle weaving.
 </p>
+
+<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Try the Web app</a></h3>
 
 ## About
 
-Heddle helps weavers move from learning the basics to planning and following a woven design. Use the visual editor to build a pattern on a loom-sized grid, save it in your browser, and follow it row by row at the loom. The site also includes a guided warp setup and a glossary of weaving terms.
+Heddle helps weavers move from learning the basics to planning and following a woven design. 
+Use the visual editor to build a pattern on a grid, save it in your browser and follow the tutorial row by row with the loom. 
+The website also includes a guided warp setup and a glossary of weaving terms.
 
 The project is built with plain HTML, CSS, and JavaScript. It runs in a modern browser and does not require a build step, framework, or package installation.
 
@@ -22,6 +26,12 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
 - **Learn the process:** Follow the illustrated, seven-step warp setup, then use the row-by-row weaving view to follow the pattern. The homepage glossary introduces terms including warp, weft, heddle, and sett.
 
 ## Getting started
+
+### Browser App
+
+You can use the app directly in your browser, without installing anything.
+Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App</a>.
+Your patterns are saved in this browser, so they remain available on the same device.
 
 ### Run the site locally
 
@@ -37,7 +47,7 @@ Because the pattern library loads files from the project, serve the repository o
 
    On systems where the `py` command is unavailable, use `python -m http.server 8000`.
 4. Open [http://localhost:8000](http://localhost:8000) in your browser.
-5. Select **Web app** to create a pattern. Set the loom dimensions, choose a color and tool, and draw on the grid. Save the pattern, then select **Weave!** to enter the setup and row-by-row guidance.
+5. Go to the **Web app** to create a pattern. Set the loom dimensions, choose your colors and draw on the grid. Save the pattern, then select **Weave!** to enter the setup and row-by-row guidance.
 
 You can also serve the repository root with a local static-server extension such as Live Server in Visual Studio Code.
 
