@@ -716,7 +716,9 @@ html::-webkit-scrollbar-thumb {
 }
 
 .section4-video {
-    width: min(100%, 960px);
+    align-self: flex-end;
+    width: min(calc(100% - 6rem), 960px);
+    margin-right: 6rem;
     max-width: 960px;
     aspect-ratio: 16 / 9;
     border-radius: 14px;

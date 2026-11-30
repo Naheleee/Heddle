@@ -498,7 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelector(".section1-nav").addEventListener("click", (event) => {
         const navLink = event.target instanceof Element ?
-            event.target.closest('a[href="#section2"], a[href="#glossary"]') :
+            event.target.closest('a[href="#section2"], a[href="#glossary"], a[href="#about"]') :
             null;
 
         if (!navLink) {
