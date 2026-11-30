@@ -33,7 +33,7 @@ Set the warp and weft `dimensions`, then `draw`, `erase`, `fill`, or `select` an
 - **Explore color and motifs:**<br>
 Use `color palettes`, create `custom palettes` and apply `horizontal`, `vertical`, or `four-way` symmetry to repeat tiles.
 - **Start from an example:**<br>
-Browse the built-in pattern library, organized into weaving design categories.
+Browse the built-in `pattern library`, organized into weaving design categories.
 - **Save and revisit projects:**<br>
 Save named patterns and keep editing state in the browser.
 
