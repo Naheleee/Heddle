@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  A browser-based design editore and learning companion for rigid-heddle weaving.
+  A browser-based design editor and learning companion for rigid-heddle weaving.
 </p>
 
-<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Try the Web app</a></h3>
+<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Web app</a></h3>
 
 ## About
 
@@ -22,8 +22,8 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
 - **Explore color and motifs:** Use color palettes, create custom palettes, and apply horizontal, vertical, or four-way symmetry and repeat tiles.
 - **Start from an example:** Browse the built-in pattern library, organized into weaving design categories.
 - **Save and revisit work:** Save named patterns and keep editing state in the browser.
-- **Export or share:** Export a pattern as PNG, PDF, or JavaScript. PNG and PDF exports can include row and column numbers, grid lines, and a transparent background. Compatible `.js` and `.mjs` pattern files can be opened in the editor.
-- **Learn the process:** Follow the illustrated, seven-step warp setup, then use the row-by-row weaving view to follow the pattern. The homepage glossary introduces terms including warp, weft, heddle, and sett.
+- **Export or share:** Export a pattern as `PNG`, `PDF`, or `JavaScript`. Compatible `.js` and `.mjs` pattern files can be also reopened in the editor.
+- **Learn the process:** Follow the illustrated, seven-step warp setup, then use the row-by-row weaving tutorial of your custom pattern. The homepage contains even a visual glossary with the must-know things for weaving.
 
 ## Getting started
 
