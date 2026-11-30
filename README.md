@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  A browser-based design editor and learning companion for rigid-heddle weaving.
+  A browser-based design editor and learning<br>companion for rigid-heddle weaving.
 </p>
 
 <h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website</a></h3>
