@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  A browser-based, Open-source design editor and<br>learning companion for rigid-heddle weaving.
+  A browser-based, open-source design editor and<br>learning companion for rigid-heddle weaving.
 </p>
 
 <h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website</a></h3>
 
-## About
+## 📄 About
 
 Heddle helps weavers move from learning the basics to planning and following a woven design. 
 Use the visual editor to build a pattern on a grid, save it in your browser and follow the tutorial row by row with the loom. 
@@ -16,7 +16,7 @@ The website also includes a guided warp setup and a glossary of weaving terms.
 
 The project is built with plain HTML, CSS, and JavaScript. It runs in a modern browser and does not require a build step, framework, or package installation.
 
-## What you can do
+## 💻 What you can do
 
 - **Design on a loom grid:**<br>
 Set the warp and weft dimensions, then draw, erase, fill, or select and transform cells.
@@ -64,7 +64,7 @@ Export a pattern as `PNG`, `PDF`, or `JavaScript`.<br>Compatible `.js` and `.mjs
 - **Learn the process:**<br>
 Follow the illustrated, seven-step warp setup, then use the row-by-row weaving tutorial of your custom pattern. The homepage contains even a visual glossary with the must-know things for weaving.
 
-## Getting started
+## 🛠️ Getting started
 
 - ### Browser App
 
@@ -127,7 +127,7 @@ You can also serve the repository root with a local static-server extension such
     └── Patterns/          #
 ```
 
-## Contributing
+## 🍰 Contributing
 
 Contributions and suggestions are welcome
 
