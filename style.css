@@ -161,7 +161,7 @@ html::-webkit-scrollbar-thumb {
 
 .section1-content .description {
     text-align: left;
-    width: clamp(20rem, 30vw, 27rem);
+    width: clamp(20rem, 30vw, 26rem);
 }
 
 @media (max-width: 790px) {

@@ -10,8 +10,9 @@
 
 ## 📄 About
 
-Heddle helps weavers move from learning the basics to planning and following a woven design.<br>
-Use the visual editor to build a custom pattern on a grid, save it in your browser and weave it on your loom. The website also includes a guided loom setup, weaving step-by-step tutorial and a glossary of weaving terms.
+Heddle helps weavers learn the basics of weaving, design, and planning a woven pattern from the start, with everything in
+one place. Create stunning custom patterns or use the ready-made ones from the librarythen
+bring them to life with the loom setup instructions and the interactive step-by-step tutorial.
 
 ## 💻 What you can do
 
