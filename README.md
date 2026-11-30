@@ -18,7 +18,7 @@ The project is built with plain HTML, CSS, and JavaScript. It runs in a modern b
 
 ## What you can do
 
-<p>
+<p style="margin-left: 24px;">
   <img src="Assets/Icons/Grid_White.svg" alt="Grid" width="30" height="30">
   &nbsp;
   <img src="Assets/Icons/Pencil_White.svg" alt="Pencil" width="30" height="30">
@@ -47,7 +47,7 @@ Follow the illustrated, seven-step warp setup, then use the row-by-row weaving t
 
 ### Browser App
 
-You can use the app directly in your browser, without installing anything.
+You can use the app directly in your browser, without installing anything.<br>
 Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App</a>.
 Your patterns are saved in this browser, so they remain available on the same device.
 
