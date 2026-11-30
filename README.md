@@ -6,7 +6,7 @@
   A browser-based design editor and learning companion for rigid-heddle weaving.
 </p>
 
-<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website</a>&#8599;</h3>
+<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website</a></h3>
 
 ## About
 
@@ -101,15 +101,6 @@ You can also serve the repository root with a local static-server extension such
 | `Ctrl+S` / `Cmd+S` | Save |
 | `Up` / `Down` | Move between weaving rows |
 
-## Learning path
-
-1. **Understand the vocabulary.** Read the homepage glossary for the basic loom and fabric terms.
-2. **Prepare the warp.** Work through the illustrated setup steps, from threading the heddle to preparing shuttles.
-3. **Plan a pattern.** Choose dimensions and colors, then create or adapt a design in the grid editor.
-4. **Read the design as cloth.** Open the weaving view and follow each row. The color-pass markers indicate the weaving order and alternate their starting side between rows.
-
-This sequence connects weaving concepts to a visual pattern: the grid represents the design, warp ends run along the loom, and each weft row is followed in turn.
-
 ## Project structure
 
 ```text
@@ -136,17 +127,6 @@ This sequence connects weaving concepts to a visual pattern: the grid represents
     ├── Logo/              # Logo and browser icons
     └── Patterns/          # Example pattern data and previews
 ```
-
-The example patterns are grouped by design family, including linear, diagonal, chessboard, crosses, diamond, herringbone, zigzag, log cabin, pied-de-poule, circle, and geometry.
-
-## How it works
-
-- **Frontend:** Semantic HTML pages, CSS layouts, and vanilla JavaScript; the editor and weaving guide render patterns with the HTML canvas.
-- **Pattern data:** Built-in examples live in `Assets/Patterns/` as JavaScript data files with matching image previews.
-- **Persistence:** The editor stores its current work, saved patterns, and custom palettes in the browser's `localStorage`. Weaving progress for the current browser session is kept in `sessionStorage`.
-- **Hosting:** The site is static and can be served by any web server that serves these files. No API server or database is required.
-
-Browser storage is local to the browser and device where you use the app; it is not cloud sync. Export important work to keep an independent copy.
 
 ## Contributing
 
