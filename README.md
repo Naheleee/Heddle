@@ -6,7 +6,7 @@
   A browser-based design editor and learning companion for rigid-heddle weaving.
 </p>
 
-<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website↗</a></h3>
+<h3 align="center"><a href="https://naheleee.github.io/Heddle/">Website&#8599;</a></h3>
 
 ## About
 
@@ -66,13 +66,13 @@ Follow the illustrated, seven-step warp setup, then use the row-by-row weaving t
 
 ## Getting started
 
-### Browser App
+### <u>Browser App</u>
 
 You can use the app directly in your browser, without installing anything.<br>
-Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App↗</a>.<br>
+Visit the web page of the <a href="https://naheleee.github.io/Heddle/">Heddle Web App&#8599;</a>.<br>
 Your patterns are saved in this browser, so they remain available on the same device.
 
-### Run the site locally
+### <u>Run the site locally</u>
 
 Because the pattern library loads files from the project, serve the repository over HTTP rather than opening the pages directly as `file://` URLs.
 
@@ -90,7 +90,7 @@ Because the pattern library loads files from the project, serve the repository o
 
 You can also serve the repository root with a local static-server extension such as Live Server in Visual Studio Code.
 
-### Editor shortcuts
+### <u>Editor shortcuts</u>
 
 | Key | Action |
 | --- | --- |
