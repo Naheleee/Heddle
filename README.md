@@ -1,7 +1,5 @@
-# Heddle
-
 <p align="center">
-  <img src="Assets/Logo/Logo_1.png" alt="Heddle logo" width="220">
+  <img src="Assets/Logo/Logo_1.png" alt="Heddle logo" width="360" style="filter: invert(1)">
 </p>
 
 <p align="center">
