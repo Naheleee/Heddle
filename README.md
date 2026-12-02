@@ -46,7 +46,7 @@ Save named patterns and keep editing state in the browser.
 </p>
 
 - **Export and share:**<br>
-Export a pattern as `PNG`, `PDF`, or `JavaScript`.<br>Compatible `.js` and `.mjs` pattern files can be also reopened in the editor.
+Export a pattern as `PNG`, `PDF`, or `JavaScript` project file.<br>Compatible `.js` and `.mjs` project files can be reopened in the editor.
 
 <p>&emsp;&emsp;
   <img src="Assets/Icons/Download_White.svg" alt="Export" width="30" height="30">
