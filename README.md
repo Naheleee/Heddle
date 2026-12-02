@@ -67,7 +67,7 @@ Follow the illustrated, seven-step `loom setup`, then use the `row-by-row weavin
 - ### Browser App
 
 You can use the app directly in your browser, without installing anything.<br>
-Visit the web page of the <a href="https://naheleee.github.io/Heddle/App/">Heddle Web App&#8599;</a>.<br>
+Visit the web page of the <a href="https://naheleee.github.io/Heddle/App/app.html">Heddle Web App&#8599;</a>.<br>
 Your patterns are saved in this browser, so they remain available on the same device.
 
 - ### Run the site locally
