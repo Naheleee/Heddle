@@ -3,16 +3,6 @@ if (sessionStorage.getItem("page-transition") === "in") {
     sessionStorage.removeItem("page-transition");
 }
 
-window.addEventListener("pageshow", (event) => {
-    if (!event.persisted) {
-        return;
-    }
-
-    document.body.classList.remove("page-leaving");
-    document.documentElement.classList.remove("is-entering");
-    sessionStorage.removeItem("page-transition");
-});
-
 document.addEventListener("DOMContentLoaded", () => {
     const patternGrid = document.querySelector(".button-logo");
     const gridSize = 10;
@@ -52,8 +42,24 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     let patternTimer;
 
-    generatePattern();
-    patternTimer = setInterval(generatePattern, 200);
+    function startPatternAnimation() {
+        window.clearInterval(patternTimer);
+        generatePattern();
+        patternTimer = window.setInterval(generatePattern, 200);
+    }
+
+    startPatternAnimation();
+
+    window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) {
+            return;
+        }
+
+        document.body.classList.remove("page-leaving");
+        document.documentElement.classList.remove("is-entering");
+        sessionStorage.removeItem("page-transition");
+        startPatternAnimation();
+    });
 
     webAppLinks.forEach((webAppLink) => webAppLink.addEventListener("click", (event) => {
         if (
@@ -71,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        clearInterval(patternTimer);
+        window.clearInterval(patternTimer);
         sessionStorage.setItem("page-transition", "in");
         document.body.classList.add("page-leaving");
         window.setTimeout(() => {
@@ -288,6 +294,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const carouselHeading = document.querySelector(".carousel-heading");
     const section4Heading = document.querySelector(".section4-heading");
     const section5Heading = document.querySelector(".section5-heading");
+    const faqQuestions = document.querySelectorAll(".faq-question");
+
+    faqQuestions.forEach((question) => {
+        const answer = document.getElementById(question.getAttribute("aria-controls"));
+
+        question.addEventListener("click", () => {
+            const isExpanded = question.getAttribute("aria-expanded") !== "true";
+            question.setAttribute("aria-expanded", String(isExpanded));
+            answer.setAttribute("aria-hidden", String(!isExpanded));
+            answer.inert = !isExpanded;
+            answer.classList.toggle("is-open", isExpanded);
+        });
+    });
+
     section3Toggle.addEventListener("click", () => {
         const isExpanded = section3Toggle.getAttribute("aria-expanded") !== "true";
         section3Toggle.setAttribute("aria-expanded", String(isExpanded));
@@ -498,7 +518,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelector(".section1-nav").addEventListener("click", (event) => {
         const navLink = event.target instanceof Element ?
-            event.target.closest('a[href="#section2"], a[href="#glossary"], a[href="#about"]') :
+            event.target.closest('a[href="#section2"], a[href="#glossary"], a[href="#about"], a[href="#faq"]') :
             null;
 
         if (!navLink) {
@@ -566,18 +586,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const carousel = document.querySelector(".carousel");
     const carouselCards = Array.from(carousel.querySelectorAll(".carousel-card"));
     let activeCardIndex = 0;
-    let carouselTimer = 0;
-    let carouselIsVisible = false;
     let dragStart = null;
     let isDragging = false;
     let dragMoved = false;
     let pointerDownCard = null;
     let suppressNextClick = false;
     let suppressClickTimer = 0;
+    let wheelGestureActive = false;
+    let wheelGestureDirection = 0;
+    let wheelGestureTimer = 0;
+    let wheelGestureLastMagnitude = 0;
+    let wheelGesturePeakMagnitude = 0;
+    let wheelGestureDecelerating = false;
 
     const renderCarousel = () => {
         const cardWidth = carouselCards[0].offsetWidth;
-        const cardStep = cardWidth + Math.max(20, cardWidth * 0.14);
+        const cardStep = cardWidth + Math.max(8, cardWidth * 0.01);
 
         carouselCards.forEach((card, index) => {
             let offset = (index - activeCardIndex + carouselCards.length) % carouselCards.length;
@@ -587,8 +611,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const distance = Math.abs(offset);
             card.style.setProperty("--card-offset", `${offset * cardStep}px`);
-            card.style.setProperty("--card-scale", Math.max(0.52, 1 - distance * 0.14));
-            card.style.setProperty("--card-opacity", Math.max(0, 1 - distance * 0.45));
+            card.style.setProperty("--card-scale", Math.max(0.52, 1 - distance * 0.35));
+            card.style.setProperty("--card-opacity", Math.max(0, 0.8 - distance * 0.45));
             card.style.setProperty("--card-z", carouselCards.length - distance);
             card.setAttribute("aria-hidden", offset === 0 ? "false" : "true");
             card.setAttribute("aria-label", `${index + 1} of ${carouselCards.length}`);
@@ -601,28 +625,106 @@ document.addEventListener("DOMContentLoaded", () => {
         renderCarousel();
     };
 
-    const updateCarouselTimer = () => {
-        window.clearInterval(carouselTimer);
-        carouselTimer = 0;
+    const finishWheelGesture = () => {
+        wheelGestureActive = false;
+        wheelGestureDirection = 0;
+        wheelGestureTimer = 0;
+        wheelGestureLastMagnitude = 0;
+        wheelGesturePeakMagnitude = 0;
+        wheelGestureDecelerating = false;
+    };
 
+    const resetWheelGestureAfterIdle = () => {
+        window.clearTimeout(wheelGestureTimer);
+        wheelGestureTimer = window.setTimeout(() => {
+            finishWheelGesture();
+        }, 1500);
+    };
+
+    carouselSection.addEventListener("wheel", (event) => {
+        if (event.ctrlKey || event.shiftKey) {
+            return;
+        }
+
+        const isHorizontalSwipe =
+            event.deltaX && Math.abs(event.deltaX) > Math.abs(event.deltaY) * 0.5;
+
+        if (wheelGestureActive) {
+            event.preventDefault();
+            if (!isHorizontalSwipe) {
+                return;
+            }
+
+            resetWheelGestureAfterIdle();
+            const direction = Math.sign(event.deltaX);
+            const magnitude = Math.abs(event.deltaX);
+
+            if (direction !== wheelGestureDirection) {
+                wheelGestureDirection = direction;
+                wheelGestureLastMagnitude = magnitude;
+                wheelGesturePeakMagnitude = magnitude;
+                wheelGestureDecelerating = false;
+                moveCarousel(wheelGestureDirection);
+                return;
+            }
+
+            if (magnitude < wheelGesturePeakMagnitude * 0.65) {
+                wheelGestureDecelerating = true;
+            }
+
+            const isNewSwipeImpulse =
+                wheelGestureDecelerating &&
+                magnitude > Math.max(
+                    wheelGestureLastMagnitude * 1.5,
+                    wheelGesturePeakMagnitude * 0.35,
+                    8
+                );
+
+            if (isNewSwipeImpulse) {
+                moveCarousel(wheelGestureDirection);
+                wheelGesturePeakMagnitude = magnitude;
+                wheelGestureDecelerating = false;
+            } else {
+                wheelGesturePeakMagnitude = Math.max(
+                    wheelGesturePeakMagnitude,
+                    magnitude
+                );
+            }
+            wheelGestureLastMagnitude = magnitude;
+            return;
+        }
+
+        if (!isHorizontalSwipe) {
+            return;
+        }
+
+        wheelGestureActive = true;
+        wheelGestureDirection = Math.sign(event.deltaX);
+        wheelGestureLastMagnitude = Math.abs(event.deltaX);
+        wheelGesturePeakMagnitude = wheelGestureLastMagnitude;
+        wheelGestureDecelerating = false;
+        resetWheelGestureAfterIdle();
+        event.preventDefault();
+        moveCarousel(wheelGestureDirection);
+    }, { passive: false });
+
+    carousel.addEventListener("keydown", (event) => {
         if (
-            !carouselIsVisible ||
-            document.hidden ||
-            reducedMotion.matches ||
-            isDragging ||
-            carousel.matches(":hover") ||
-            carousel.contains(document.activeElement)
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            (event.target instanceof Element &&
+                event.target.closest("button, a, input, select, textarea, [contenteditable='true']"))
         ) {
             return;
         }
 
-        carouselTimer = window.setInterval(() => moveCarousel(1), 10000);
-    };
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            moveCarousel(event.key === "ArrowRight" ? 1 : -1);
+        }
+    });
 
-    carousel.addEventListener("pointerenter", updateCarouselTimer);
-    carousel.addEventListener("pointerleave", updateCarouselTimer);
-    carousel.addEventListener("focusin", updateCarouselTimer);
-    carousel.addEventListener("focusout", updateCarouselTimer);
     carousel.addEventListener("pointerdown", (event) => {
         window.clearTimeout(suppressClickTimer);
         suppressClickTimer = 0;
@@ -645,7 +747,6 @@ document.addEventListener("DOMContentLoaded", () => {
         dragMoved = false;
         carousel.classList.add("is-dragging");
         carousel.setPointerCapture(event.pointerId);
-        updateCarouselTimer();
     });
     carousel.addEventListener("pointermove", (event) => {
         if (!dragStart) {
@@ -692,8 +793,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ) {
             moveCarousel(deltaX < 0 ? 1 : -1);
         }
-
-        updateCarouselTimer();
     };
     carousel.addEventListener("click", (event) => {
         if (suppressNextClick) {
@@ -725,21 +824,6 @@ document.addEventListener("DOMContentLoaded", () => {
         finishCarouselDrag(event, false);
     });
     window.addEventListener("resize", renderCarousel);
-    document.addEventListener("visibilitychange", updateCarouselTimer);
-    reducedMotion.addEventListener("change", updateCarouselTimer);
-
-    if ("IntersectionObserver" in window) {
-        const carouselObserver = new IntersectionObserver((entries) => {
-            carouselIsVisible = entries.some((entry) => entry.isIntersecting);
-            updateCarouselTimer();
-        }, {
-            threshold: 0.2
-        });
-        carouselObserver.observe(carousel);
-    } else {
-        carouselIsVisible = true;
-        updateCarouselTimer();
-    }
 
     renderCarousel();
 });

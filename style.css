@@ -482,6 +482,89 @@ html::-webkit-scrollbar-thumb {
     font-style: medium;
 }
 
+.section5-heading {
+    width: calc(100% - 12rem);
+    max-width: none;
+    margin-left: 6rem;
+    margin-right: 6rem;
+}
+
+.faq-list {
+    width: calc(50% - 6rem);
+    max-width: none;
+    margin-left: 6rem;
+    margin-right: 0;
+    align-self: flex-start;
+}
+
+.faq-list {
+    box-sizing: border-box;
+}
+
+.faq-item {
+    border-bottom: 1px solid #d5d5d5;
+}
+
+.faq-item:first-child {
+    border-top: 1px solid #d5d5d5;
+}
+
+.faq-question {
+    display: flex;
+    width: 100%;
+    min-height: 4.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border: 0;
+    background: transparent;
+    color: #171717;
+    font: 500 1.1rem "ABCAreal", sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-question:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 3px;
+}
+
+.faq-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    transition: transform .25s ease;
+}
+
+.faq-question[aria-expanded="true"] .faq-icon {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+}
+
+.faq-answer.is-open {
+    grid-template-rows: 1fr;
+}
+
+.faq-answer__inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.faq-answer p {
+    width: 80%;
+    max-width: 32rem;
+    margin: 0;
+    padding: 0 0 1.25rem;
+    color: grey;
+    line-height: 1.5;
+}
+
 .section3::after {
     content: "";
     position: absolute;
@@ -517,6 +600,11 @@ html::-webkit-scrollbar-thumb {
     cursor: var(--carousel-hand-cursor), grab;
 }
 
+.carousel:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 4px;
+}
+
 .carousel.is-dragging,
 .carousel.is-dragging .carousel-card {
     cursor: var(--carousel-hand-cursor), grabbing;
@@ -548,8 +636,7 @@ html::-webkit-scrollbar-thumb {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    width: clamp(165px, min(40vh, 28vw), 320px);
-    aspect-ratio: 9 / 16;
+    width: clamp(600px, min(45vh, 34vw), 600px);
     overflow: hidden;
     border-radius: 14px;
     background: white;
@@ -558,12 +645,14 @@ html::-webkit-scrollbar-thumb {
     transform-origin: center;
     opacity: var(--card-opacity);
     z-index: var(--card-z);
-    transition: transform .75s cubic-bezier(.22, .61, .36, 1), opacity .75s ease;
+    transition: transform .55s cubic-bezier(.22, .61, .36, 1), opacity .55s ease;
 }
 
 .carousel-card-media {
     position: relative;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
     min-height: 0;
     overflow: hidden;
     background: lightgrey;
@@ -654,6 +743,17 @@ html::-webkit-scrollbar-thumb {
     .carousel-card-copy {
         padding: .7rem;
     }
+
+    .section5-heading,
+    .faq-list {
+        width: calc(50% - 1.5rem);
+        margin-right: 1.5rem;
+        margin-left: 1.5rem;
+    }
+
+    .faq-question {
+        font-size: 1rem;
+    }
 }
 
 @media (min-width: 1367px) {
@@ -690,6 +790,11 @@ html::-webkit-scrollbar-thumb {
     }
 
     .section3-dropdown {
+        transition: none;
+    }
+
+    .faq-answer,
+    .faq-icon {
         transition: none;
     }
 }
@@ -732,13 +837,16 @@ html::-webkit-scrollbar-thumb {
 
 .section5 {
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
     box-sizing: border-box;
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: clamp(1.5rem, 4vh, 3rem);
+    padding: clamp(3rem, 7vh, 6rem) 0;
     background: white;
 }
 
